@@ -1,27 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="mr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saksham &amp; Aishwarya</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<title>ऐश्वर्या व सक्षम | शुभ विवाह</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--red:#7d0f1f;--deep:#560916;--ivory:#fbf5e9;--blush:#efc3bd}
 *{box-sizing:border-box;margin:0}
-body{background:var(--deep);font:16px/1.5 Mukta,sans-serif;color:var(--deep);text-align:center}
+body{background:var(--deep);font:16px/1.6 Mukta,sans-serif;color:var(--deep);text-align:center}
 body.locked{overflow:hidden}
 main,#admin{max-width:360px;margin:auto;background:var(--ivory);min-height:100vh;overflow:hidden}
 [hidden]{display:none!important}
-h1{font:400 66px/1.15 "Great Vibes",cursive;color:var(--red);padding:8px}
+h1{font:400 58px/1.35 "Yatra One",cursive;color:var(--red)}
 h1 span{display:block}
-h2{font:400 38px/1.2 "Great Vibes",cursive;margin-bottom:12px}
-section{position:relative;padding:44px 20px 32px;filter:drop-shadow(0 -5px 4px #3a000033)}
+h2,h3{font-family:"Yatra One",cursive;font-weight:400}
+h2{font-size:28px;line-height:1.5;margin-bottom:12px}
+h3{font-size:22px;margin:14px 0 4px}
+.small{font-size:14px}
+section{position:relative;padding:44px 18px 32px;filter:drop-shadow(0 -5px 4px #3a000033)}
 .cut{position:relative;background:var(--c);margin-top:-18px}
 .cut::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:var(--c);
  -webkit-mask:radial-gradient(20px at 50% 20px,#000 98%,#0000) 0 0/36px 18px repeat-x;mask:radial-gradient(20px at 50% 20px,#000 98%,#0000) 0 0/36px 18px repeat-x}
 .ivory{--c:var(--ivory)}.blush{--c:var(--blush)}.red{--c:var(--red);color:var(--ivory)}
 .layer{filter:drop-shadow(0 -4px 4px #3a000040)}
-.flowers{display:flex;justify-content:center;align-items:flex-end;margin:0 -10px}
+.flowers{display:flex;justify-content:center;align-items:flex-end;margin:6px -10px}
 .flowers svg{width:96px;height:96px}.flowers svg:nth-child(odd){width:68px;height:68px}
 button,.btn,input,select{font:600 16px Mukta,sans-serif;border-radius:8px;min-height:46px;padding:10px 14px}
 button,.btn{display:inline-block;border:0;background:var(--red);color:var(--ivory);cursor:pointer;text-decoration:none;box-shadow:0 3px 0 #3a000055}
@@ -32,7 +35,8 @@ button,.btn{display:inline-block;border:0;background:var(--red);color:var(--ivor
 .choice{display:flex;gap:10px;justify-content:center;margin-top:10px}
 #cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px}
 .card{flex:0 0 85%;scroll-snap-align:center;background:var(--ivory);color:var(--deep);border:6px double var(--red);border-radius:120px 120px 12px 12px;padding:28px 12px 20px}
-.card h3{font:400 34px/1.2 "Great Vibes",cursive;color:var(--red)}
+.card h3{color:var(--red)}
+ul{list-style:none;padding:0}
 label{display:block;text-align:left;font-weight:600;margin:12px 0 4px}
 input,select{width:100%;border:2px solid var(--blush);background:#fff;color:#222}
 .send{width:100%;margin-top:14px}
@@ -42,7 +46,7 @@ input,select{width:100%;border:2px solid var(--blush);background:#fff;color:#222
 #env i{position:absolute;inset:0}
 .flap{background:#e5aaa3;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s;z-index:2}
 .pocket{background:var(--ivory);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
-.seal{position:absolute;left:calc(50% - 32px);top:88px;width:64px;height:64px;border-radius:50%;background:var(--red);border:4px double var(--blush);z-index:3;font:28px/54px "Great Vibes",cursive;color:var(--ivory);transition:opacity .3s}
+.seal{position:absolute;left:calc(50% - 34px);top:86px;width:68px;height:68px;border-radius:50%;background:var(--red);border:4px double var(--blush);z-index:3;font:22px/60px "Yatra One",cursive;color:var(--ivory);transition:opacity .3s}
 #cover p{color:var(--ivory);margin-top:24px}
 .open .flap{transform:rotateX(180deg)}.open .seal{opacity:0}
 #cover.open{opacity:0;pointer-events:none}
@@ -51,78 +55,148 @@ input,select{width:100%;border:2px solid var(--blush);background:#fff;color:#222
 #admin{padding:40px 20px}
 #total{font-size:64px;font-weight:600;color:var(--red)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.petal{display:none}}
+em{display:block;font:400 14px/1.5 Mukta,sans-serif;font-style:normal;opacity:.85}
+h1 em{font-size:20px}
+#toran{display:flex;justify-content:center;margin:-44px -18px 12px}
+#toran span{width:24px;height:44px;transform-origin:top;animation:swing 2.4s ease-in-out infinite alternate;background:radial-gradient(circle at 50% 8px,#f4a51c 9px,#0000 10px),radial-gradient(circle at 50% 22px,#e8740c 8px,#0000 9px)}
+#toran span:nth-child(even){background:#4f7a35;height:36px;width:14px;border-radius:0 0 100% 100%;animation-delay:-1.2s}
+@keyframes swing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.flowers svg{animation:swing 3s ease-in-out infinite alternate}
+h1{animation:glow 2.5s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 18px #e8b04a}}
+.pop{animation:pop .7s both}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+#count-down{display:flex;gap:8px;justify-content:center}
+#count-down div{background:var(--red);color:var(--ivory);border-radius:40px 40px 8px 8px;width:70px;padding:12px 0 6px}
+#count-down b{display:block;font-size:24px}
+#road{width:100%;margin-top:12px;background:#dfe8c8;border-radius:16px}
+.route{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.route span{overflow-wrap:anywhere;max-width:48%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body class="locked">
 <svg width="0" height="0" style="position:absolute">
  <symbol id="f" viewBox="-50 -50 100 100">
-  <g fill="#5d7048"><path d="M0 0Q-48 8-48 44Q-10 42 0 0M0 0Q48 8 48 44Q10 42 0 0"/></g>
-  <g id="p" fill="currentColor" stroke="#fbf5e9" stroke-width="2">
+  <path fill="#5d7048" d="M0 0Q-48 8-48 44Q-10 42 0 0M0 0Q48 8 48 44Q10 42 0 0"/>
+  <g fill="currentColor" stroke="#fbf5e9" stroke-width="2">
    <circle cy="-22" r="18"/><circle cx="21" cy="-7" r="18"/><circle cx="13" cy="18" r="18"/><circle cx="-13" cy="18" r="18"/><circle cx="-21" cy="-7" r="18"/></g>
   <circle r="13" fill="#e8b04a"/><circle r="6" fill="#7d0f1f"/>
  </symbol>
 </svg>
 
 <div id="cover">
- <button id="env" aria-label="Open the invitation">
-  <i class="pocket"></i><i class="flap"></i><span class="seal">S A</span>
- </button>
- <p>Tap to open</p>
+ <button id="env" aria-label="निमंत्रण उघडा"><i class="pocket"></i><i class="flap"></i><span class="seal">ऐ स</span></button>
+ <p>उघडण्यासाठी टॅप करा</p>
 </div>
 
 <main id="invite">
  <section class="ivory">
+  <div id="toran" aria-hidden="true"></div>
+  <p class="small">।। प्रभु रामचंद्र प्रसन्नः ।।<br>।। श्री गणेशाय नमः ।।<br>।। ॐ हनुमते नमः ।।</p>
+  <p>मंगलम्भगवान विष्णु, मंगलम्गरुड ध्वज ।<br>मंगलम्पुंडरीकाक्ष, मंगलम्तनो हरि ।।</p>
+  <h2>।। शुभ विवाह ।।</h2>
+  <p class="small">गावे गावी, देशो-देशी, शोधीत होतो ज्याच्या साठी। अनायास तो भेटला, जेव्हा जुळून आल्या रेशीम गाठी ।।</p>
+  <p class="small">असे म्हणतात की, लग्नाच्या गाठी परमेश्वर वरूनच बांधून पाठवितो । त्या जुळलेल्या तेव्हाच दिसतात जेव्हा योग येतो ।।</p>
   <div class="flowers" style="color:#c9535f"><svg><use href="#f"/></svg><svg style="color:#7d0f1f"><use href="#f"/></svg><svg><use href="#f"/></svg></div>
-  <h1><span>Saksham</span><span>&amp;</span><span>Aishwarya</span></h1>
-  <p>Wedding invitation</p>
+  <h1><span>ऐश्वर्या</span><span>व</span><span>सक्षम</span></h1>
+  <h3>।। वधू ।। चि. सौ. कां. ऐश्वर्या</h3>
+  <p>स्व. सौ. संध्या व स्व. श्री. संजय वसंतराव वैद्य यांची कनिष्ठ कन्या, मु. ६०, न्यू मातुस्थूती नगर, खात रोड, भंडारा, ता. जि. भंडारा.</p>
+  <h3>।। वर ।। चि. सक्षम</h3>
+  <p>श्रीमती उमा दिपकराव मुळे व स्व. श्री. दिपकराव मुळे यांचे चिरंजीव, मु. चंद्रपूर.</p>
  </section>
 
  <div class="layer"><section class="cut blush">
-  <h2>Save the date</h2>
-  <button class="tap" id="date">24 January 2027, 10.30 am<small>Tap to add to calendar</small></button>
+  <h2>卐 वैवाहिक कार्यक्रम 卐</h2>
+  <div id="cards">
+   <article class="card"><h3>विवाह मुहूर्त</h3><p>पौष कृ. ०२, शके १९४८ रविवार,<br>दि. २४/०१/२०२७ ला सकाळी १०:३० वाजता<br>शुभ मुहूर्तावर</p></article>
+   <article class="card"><h3>मंडप पूजन</h3><p>पौष कृ. ०१, शके ११४८ शनिवार,<br>दि. २३/०१/२०२७<br>स्थळ : आमच्या राहत्या घरी</p></article>
+  </div>
+  <p>दोन्ही कार्यक्रम पाहण्यासाठी स्वाइप करा</p>
+  <button class="tap" id="date">२४/०१/२०२७, सकाळी १०:३०<small>कॅलेंडरमध्ये जोडण्यासाठी टॅप करा</small></button>
   <div class="choice" id="cal" hidden>
-   <button id="ics">.ics file</button>
-   <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Saksham%20and%20Aishwarya%20Wedding&dates=20270124T050000Z/20270124T050000Z&location=SUMNOHAR%20HALL%20KHOKARLA%2C%20KHAT%20ROAD%2C%20BHANDARA">Google Calendar</a>
+   <button id="ics">फोन कॅलेंडर</button>
+   <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E0%A4%B6%E0%A5%81%E0%A4%AD%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9&dates=20270124T050000Z/20270124T050000Z&location=SUMNOHAR%20HALL%20KHOKARLA%2C%20KHAT%20ROAD%2C%20BHANDARA">गुगल कॅलेंडर</a>
   </div>
  </section></div>
 
  <div class="layer"><section class="cut red">
-  <h2>Venue</h2>
-  <a class="btn tap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=SUMNOHAR%20HALL%20KHOKARLA%2C%20KHAT%20ROAD%2C%20BHANDARA">Sumnohar Hall Khokarla, Khat Road, Bhandara<small>Tap for Google Maps</small></a>
+  <h2>विवाह स्थळ</h2>
+  <a class="btn tap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=SUMNOHAR%20HALL%20KHOKARLA%2C%20KHAT%20ROAD%2C%20BHANDARA">सुमनोहर हॉल खोकरला,<br>पेट्रोल पंपाजवळ, खात रोड, भंडारा.<small>गुगल मॅपसाठी टॅप करा</small></a>
+  <h3>स्वरूची भोजन</h3>
+  <p>लग्नानंतर लगेच</p>
  </section></div>
 
  <div class="layer"><section class="cut ivory">
-  <h2>Events</h2>
-  <div id="cards">
-   <article class="card"><h3>Mandap Poojan</h3><p>23 January 2027</p><p>Aamcha rahta ghari</p></article>
-   <article class="card"><h3>Wedding</h3><p>24 January 2027, 10.30 am</p><p>Sumnohar Hall Khokarla, Khat Road, Bhandara</p></article>
-  </div>
-  <p>Swipe to see both</p>
+  <h2>शुभ घडीला अजून</h2>
+  <div id="count-down" role="timer"></div>
+  <h3>आशीर्वाद द्या</h3>
+  <button id="akshata">अक्षता टाका</button>
+  <h3 id="blessing" role="status"></h3>
  </section></div>
 
  <div class="layer"><section class="cut blush">
-  <h2>RSVP</h2>
+  <h2>चला, लग्नाला निघूया!</h2>
+  <form id="trip">
+   <label for="from">आपण कुठून येणार?</label>
+   <input id="from" required maxlength="50" placeholder="गावाचे नाव लिहा">
+   <button class="send">गाडी सुरू करा</button>
+  </form>
+  <svg id="road" viewBox="0 0 320 200" aria-hidden="true">
+   <path id="way" d="M35 165C190 190 250 130 160 105S110 25 270 45" fill="none" stroke="#555" stroke-width="30" stroke-linecap="round"/>
+   <path d="M35 165C190 190 250 130 160 105S110 25 270 45" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="9 9"/>
+   <g font-size="30" text-anchor="middle"><text x="35" y="140">🏠</text><text x="285" y="38">🛕</text><text x="60" y="60">🌳</text><text x="265" y="150">🌴</text></g>
+   <g id="car" transform="translate(35 165)">
+    <rect x="-20" y="-11" width="40" height="22" rx="8" fill="#a3172c"/>
+    <rect x="-8" y="-8" width="18" height="16" rx="4" fill="#fbf5e9"/>
+    <circle cx="15" r="4" fill="#f4a51c"/><circle cx="-15" r="3" fill="#efc3bd"/>
+   </g>
+  </svg>
+  <p class="route"><span id="start">आपले घर</span><span>सुमनोहर हॉल</span></p>
+  <h3 id="arrive" role="status"></h3>
+  <a class="btn" id="dir" target="_blank" rel="noopener" hidden>खरा रस्ता गुगल मॅपवर पहा</a>
+ </section></div>
+
+ <div class="layer"><section class="cut ivory">
+  <h2>आपले कृपाभिलाषी</h2>
+  <p>सौ. पूजा दिनेश गुप्ता व श्री. दिनेश श्यामलाल गुप्ता</p>
+  <h3>आपले स्नेहांकित</h3>
+  <p>श्री. दिपक वसंतराव वैद्य<br>सौ. दिपिका दिपक वैद्य<br>चि. आदित्य दिपक वैद्य</p>
+  <h3>आपले स्वागतोत्सुक</h3>
+  <ul>
+   <li>श्री. श्यामलालजी गुप्ता</li><li>श्री. कन्हैयालाल गुप्ता</li><li>श्री. संतोष गुप्ता</li><li>श्री. विनोद गुप्ता</li><li>श्री. प्रकाश मधुकरराव पतरंगे</li><li>श्री. राजेश मधुकरराव पतरंगे</li><li>श्री. रमेशराव लखमापुरे</li><li>श्री. शेखरराव झुरमुरे</li><li>श्री. श्याम वसंतराव राहुड</li><li>श्री. अमितराव कोथाळे</li><li>श्री. कामेश प्रभाकरराव जवळे</li><li>श्री. अनिकेतराव झुरमुरे</li><li>श्री. स्वप्निलराव पातुरकर</li>
+  </ul>
+  <br>
+  <ul>
+   <li>सौ. शकुंतला गुप्ता</li><li>सौ. संगीता गुप्ता</li><li>सौ. सुहानी गुप्ता</li><li>सौ. वंदना गुप्ता</li><li>सौ. कल्पना पतरंगे</li><li>सौ. धनश्री (मेरी) पतरंगे</li><li>सौ. रेखा लखमापुरे</li><li>सौ. सुनीता झुरमुरे</li><li>सौ. अंकिता राहुड</li><li>सौ. कोमल कोथाळे</li><li>सौ. श्रुती जवके</li><li>सौ. यामिनी झुरमुरे</li><li>सौ. प्राची पातुरकर</li>
+  </ul>
+  <p><br>चि. दिपांश दिनेश गुप्ता<br>चि. देवांश दिनेश गुप्ता</p>
+  <h3>आमच्या लाडक्या मावशीच्या लग्नाला यायचं बरं का !</h3>
+ </section></div>
+
+ <div class="layer"><section class="cut blush">
+  <h2>आपण येणार का?</h2>
   <form id="rsvp">
-   <label for="name">Your name</label>
+   <label for="name">आपले पूर्ण नाव</label>
    <input id="name" required maxlength="60" autocomplete="name">
-   <label for="coming">Will you come?</label>
-   <select id="coming" required><option value="">Choose</option><option>Yes</option><option>No</option></select>
-   <label for="count">How many people?</label>
+   <label for="coming">आपण येणार का?</label>
+   <select id="coming" required><option value="">निवडा</option><option value="Yes">होय</option><option value="No">नाही</option></select>
+   <label for="count">किती व्यक्ती? (अंक लिहा)</label>
    <input id="count" type="number" inputmode="numeric" min="1" max="20" required>
-   <button class="send" value="save">Send RSVP</button>
-   <button class="send" value="wa">Reply on WhatsApp</button>
+   <button class="send" value="save">उत्तर पाठवा</button>
+   <button class="send" value="wa">व्हॉट्सॲपवर कळवा</button>
   </form>
   <p id="msg" role="status"></p>
-  <a class="btn" id="wa" target="_blank" rel="noopener" hidden>Open WhatsApp</a>
+  <a class="btn" id="wa" target="_blank" rel="noopener" hidden>व्हॉट्सॲप उघडा</a>
  </section></div>
 </main>
 
 <div id="admin" hidden>
- <h2>Guest total</h2>
+ <h2>एकूण पाहुणे</h2>
  <form id="login">
-  <label for="pw">Password</label>
+  <label for="pw">पासवर्ड</label>
   <input id="pw" type="password" required>
-  <button class="send">Show total</button>
+  <button class="send">एकूण पहा</button>
  </form>
  <p id="total" role="status"></p>
  <p id="detail"></p>
@@ -130,7 +204,7 @@ input,select{width:100%;border:2px solid var(--blush);background:#fff;color:#222
 
 <script>
 // PASTE YOUR APPS SCRIPT WEB APP LINK BETWEEN THE QUOTES
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzGLcMiWPF7Vka_1jWlRb8PN92WS5KlaW7QxNscdp3qiypMuE5onyflSnHmj2vUxCLZnQ/exec";
+const SCRIPT_URL = "PASTE_LINK_HERE";
 const PHONE = "918623806731";
 const $ = id => document.getElementById(id);
 
@@ -143,7 +217,6 @@ async function call(data){
   } finally { clearTimeout(timer); }
 }
 
-// Private page: add #private to the end of your website link
 function route(){
   const priv = location.hash === "#private";
   $("admin").hidden = !priv;
@@ -170,7 +243,7 @@ $("date").onclick = () => $("cal").hidden = !$("cal").hidden;
 $("ics").onclick = () => {
   const text = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding//Invite//EN","BEGIN:VEVENT",
     "UID:saksham-aishwarya-20270124","DTSTAMP:20261226T000000Z","DTSTART:20270124T050000Z",
-    "SUMMARY:Saksham and Aishwarya Wedding",
+    "SUMMARY:ऐश्वर्या व सक्षम शुभ विवाह",
     "LOCATION:SUMNOHAR HALL KHOKARLA\\, KHAT ROAD\\, BHANDARA",
     "END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
@@ -191,22 +264,22 @@ $("rsvp").onsubmit = async e => {
   const viaWa = e.submitter && e.submitter.value === "wa";
   const name = $("name").value.trim(), coming = $("coming").value;
   const count = coming === "Yes" ? Number($("count").value) : 0;
-  if(!name){ $("msg").textContent = "Please type your name."; return; }
+  if(!name){ $("msg").textContent = "कृपया आपले नाव लिहा."; return; }
   const buttons = $("rsvp").querySelectorAll("button");
   buttons.forEach(b => b.disabled = true);
   $("wa").hidden = true;
-  $("msg").textContent = "Saving, please wait…";
+  $("msg").textContent = "सेव्ह होत आहे, कृपया थांबा…";
   try{
     const res = await call({action:"rsvp", name, coming, count});
     if(res.ok !== true) throw new Error();
-    $("msg").textContent = "Your reply is saved.";
+    $("msg").textContent = "आपले उत्तर सेव्ह झाले आहे.";
     if(viaWa){
-      const text = `RSVP\nName: ${name}\nComing: ${coming}\nPeople: ${count}`;
+      const text = `नाव: ${name}\nयेणार: ${coming === "Yes" ? "होय" : "नाही"}\nव्यक्ती: ${count}`;
       $("wa").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
       $("wa").hidden = false;
     }
   }catch(err){
-    $("msg").textContent = "We could not confirm your reply was saved. Check your internet and try again.";
+    $("msg").textContent = "आपले उत्तर सेव्ह झाल्याची खात्री झाली नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.";
   }
   buttons.forEach(b => b.disabled = false);
 };
@@ -216,12 +289,70 @@ $("login").onsubmit = async e => {
   $("total").textContent = "…"; $("detail").textContent = "";
   try{
     const res = await call({action:"total", password:$("pw").value});
-    if(res.ok !== true){ $("total").textContent = ""; $("detail").textContent = "Wrong password."; return; }
+    if(res.ok !== true){ $("total").textContent = ""; $("detail").textContent = "पासवर्ड चुकीचा आहे."; return; }
     $("total").textContent = res.guests;
-    $("detail").textContent = `guests. Replies: ${res.yes} yes, ${res.no} no.`;
+    $("detail").textContent = `पाहुणे. उत्तरे: होय ${res.yes}, नाही ${res.no}.`;
   }catch(err){
-    $("total").textContent = ""; $("detail").textContent = "Could not load. Try again.";
+    $("total").textContent = ""; $("detail").textContent = "माहिती मिळाली नाही. पुन्हा प्रयत्न करा.";
   }
+};
+
+// decorations
+for(let i=0;i<18;i++) $("toran").append(document.createElement("span"));
+function shower(colors, n){
+  for(let i=0;i<n;i++){
+    const p = document.createElement("i");
+    p.className = "petal";
+    p.style.cssText = `left:${Math.random()*100}%;background:${colors[i%colors.length]};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()}s`;
+    p.onanimationend = () => p.remove();
+    document.body.append(p);
+  }
+}
+$("akshata").onclick = () => {
+  shower(["#f4c21c","#fff3b0","#e8a01c"], 50);
+  $("blessing").textContent = "शुभ मंगल सावधान!";
+  $("blessing").className = "pop"; 
+  if(navigator.vibrate) navigator.vibrate(120);
+};
+const num = n => n.toLocaleString("mr-IN-u-nu-deva");
+function tick(){
+  let t = Math.floor((Date.parse("2027-01-24T05:00:00Z") - Date.now())/1000);
+  if(t <= 0){ $("count-down").textContent = "शुभ विवाह!"; return; }
+  const parts = [[Math.floor(t/86400),"दिवस"],[Math.floor(t/3600)%24,"तास"],[Math.floor(t/60)%60,"मिनिटे"],[t%60,"सेकंद"]];
+  $("count-down").innerHTML = parts.map(x => `<div><b>${num(x[0])}</b>${x[1]}</div>`).join("");
+}
+tick(); setInterval(tick, 1000);
+const seen = new IntersectionObserver(list => list.forEach(x => {
+  if(x.isIntersecting){ x.target.classList.add("pop"); seen.unobserve(x.target); }
+}));
+document.querySelectorAll("#invite h2, .card").forEach(el => seen.observe(el));
+
+let drive;
+$("trip").onsubmit = e => {
+  e.preventDefault();
+  const place = $("from").value.trim();
+  if(!place) return;
+  $("from").blur();
+  cancelAnimationFrame(drive);
+  $("start").textContent = place;
+  $("arrive").textContent = "गाडी निघाली… पों पों!";
+  $("dir").hidden = true;
+  $("road").scrollIntoView({behavior:"smooth", block:"center"});
+  const way = $("way"), length = way.getTotalLength();
+  let begin;
+  const step = now => {
+    begin ??= now;
+    const k = Math.min((now - begin)/4500, 1);
+    const a = way.getPointAtLength(k*length), b = way.getPointAtLength(Math.min(k*length+1, length));
+    const c = way.getPointAtLength(Math.max(k*length-1, 0));
+    $("car").setAttribute("transform", `translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y-c.y, b.x-c.x)*180/Math.PI})`);
+    if(k < 1){ drive = requestAnimationFrame(step); return; }
+    $("arrive").textContent = "पोहोचलात! आपले स्वागत आहे 🎉";
+    shower(["#c9535f","#efc3bd","#f4a51c"], 30);
+    $("dir").href = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(place) + "&destination=" + encodeURIComponent("SUMNOHAR HALL KHOKARLA, KHAT ROAD, BHANDARA");
+    $("dir").hidden = false;
+  };
+  drive = requestAnimationFrame(step);
 };
 </script>
 </body>
