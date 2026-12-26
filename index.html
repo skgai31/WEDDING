@@ -72,7 +72,24 @@ h1{animation:glow 2.5s ease-in-out infinite alternate}
 #road{width:100%;margin-top:12px;background:#dfe8c8;border-radius:16px}
 .route{display:flex;justify-content:space-between;gap:12px;font-weight:600}
 .route span{overflow-wrap:anywhere;max-width:48%}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*:not(.drop){animation:none!important}}
+#dear{font:400 24px/1.6 "Yatra One",cursive;margin-bottom:20px;padding:0 16px;overflow-wrap:anywhere}
+#cover #dear{margin-top:0}
+.pair{position:relative;display:flex;justify-content:space-between;font-size:76px;padding:30px 16px}
+#mala{position:absolute;top:0;left:50%;margin-left:-28px;width:56px;height:70px;border:9px dotted #e8740c;border-radius:50%;transition:left .9s,top .9s}
+#mala.bride{left:18%;top:52px}#mala.groom{left:82%;top:52px}
+.scratch{position:relative;margin:auto;max-width:300px;height:130px;background:#fff;color:var(--red);border-radius:12px;display:flex;align-items:center;justify-content:center;font:400 22px/1.6 "Yatra One",cursive}
+#gold{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;touch-action:none;transition:opacity .8s}
+#lamp{width:120px;height:130px;margin:0 auto 16px;position:relative}
+#lamp b{position:absolute;bottom:0;left:0;width:120px;height:55px;background:#d9a43b;border-radius:8px 8px 60px 60px}
+#lamp i{position:absolute;bottom:55px;left:42px;width:36px;height:60px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:radial-gradient(circle at 50% 75%,#fff6c2,#ffb52e 55%,#e8600c);box-shadow:0 0 40px 18px #ffb52e88;transform-origin:bottom;opacity:0;transition:opacity 1.2s}
+#lamp.lit i{opacity:1;animation:swing .7s ease-in-out infinite alternate}
+#field{position:relative;height:320px;overflow:hidden;background:var(--ivory);border:6px double var(--red);border-radius:16px;display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none}
+.drop{position:absolute;top:-60px;width:56px;height:56px;border-radius:50%;font-size:36px;line-height:56px;cursor:pointer;animation:drop linear forwards}
+.drop.laddoo::after{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd766,#e08a0c)}
+@keyframes drop{to{top:330px}}
+#score{font:600 22px Mukta,sans-serif;min-height:34px;margin:8px 0}
+#wheel{font-size:110px;line-height:1.2;width:132px;height:132px;margin:0 auto 14px;transition:transform 2.5s cubic-bezier(.15,.7,.2,1)}
 </style>
 </head>
 <body class="locked">
@@ -86,6 +103,7 @@ h1{animation:glow 2.5s ease-in-out infinite alternate}
 </svg>
 
 <div id="cover">
+ <p id="dear" hidden></p>
  <button id="env" aria-label="निमंत्रण उघडा"><i class="pocket"></i><i class="flap"></i><span class="seal">ऐ स</span></button>
  <p>उघडण्यासाठी टॅप करा</p>
 </div>
@@ -174,6 +192,48 @@ h1{animation:glow 2.5s ease-in-out infinite alternate}
   <h3>आमच्या लाडक्या मावशीच्या लग्नाला यायचं बरं का !</h3>
  </section></div>
 
+ <div class="layer"><section class="cut ivory">
+  <h2>वरमाला सोहळा</h2>
+  <div class="pair" aria-hidden="true"><span>👰</span><i id="mala"></i><span>🤵</span></div>
+  <button id="garland">वरमाला घाला</button>
+  <h3 id="vows" role="status"></h3>
+  <h2>सोनेरी गुपित</h2>
+  <div class="scratch"><p>ऐश्वर्या व सक्षम<br>२४/०१/२०२७</p><canvas id="gold" width="300" height="130"></canvas></div>
+  <p>बोटाने घासा आणि पहा</p>
+ </section></div>
+
+ <div class="layer"><section class="cut red">
+  <h2>लग्नाचा सेल्फी</h2>
+  <p>आपला फोटो लावा आणि स्टेटसवर ठेवा!</p>
+  <label class="btn" for="selfie">📸 सेल्फी काढा</label>
+  <input id="selfie" type="file" accept="image/*" capture="user" hidden>
+  <img id="pic" alt="आपला लग्नाचा सेल्फी" style="width:100%;margin:14px 0" hidden>
+  <button id="send-pic" hidden>फोटो शेअर करा</button>
+  <p id="hold" hidden>फोटो सेव्ह करण्यासाठी त्यावर दाबून धरा</p>
+ </section></div>
+
+ <div class="layer"><section class="cut blush">
+  <h2>लाडू पकडा!</h2>
+  <p>२० सेकंदांत जास्तीत जास्त लाडू पकडा. तिखट मिरची टाळा! 🌶️</p>
+  <p id="score" role="status"></p>
+  <div id="field"><button id="play">खेळ सुरू करा</button></div>
+  <a class="btn send" id="brag" target="_blank" rel="noopener" hidden>मित्रांना आव्हान द्या</a>
+ </section></div>
+
+ <div class="layer"><section class="cut red">
+  <h2>लग्नात तुमची जबाबदारी काय?</h2>
+  <div id="wheel" aria-hidden="true">🎡</div>
+  <button id="spin">चक्र फिरवा</button>
+  <h3 id="duty" role="status"></h3>
+ </section></div>
+
+ <div class="layer"><section class="cut red">
+  <h2>आशीर्वाद दीप</h2>
+  <div id="lamp" aria-hidden="true"><i></i><b></b></div>
+  <button id="light">दीप प्रज्वलित करा</button>
+  <h3 id="bless" role="status"></h3>
+ </section></div>
+
  <div class="layer"><section class="cut blush">
   <h2>आपण येणार का?</h2>
   <form id="rsvp">
@@ -200,6 +260,10 @@ h1{animation:glow 2.5s ease-in-out infinite alternate}
  </form>
  <p id="total" role="status"></p>
  <p id="detail"></p>
+ <h2>पाहुण्यांसाठी खास लिंक</h2>
+ <label for="guest">पाहुण्याचे नाव</label>
+ <input id="guest" maxlength="40">
+ <a class="btn send" id="share" target="_blank" rel="noopener" hidden>व्हॉट्सॲपवर पाठवा</a>
 </div>
 
 <script>
@@ -353,6 +417,123 @@ $("trip").onsubmit = e => {
     $("dir").hidden = false;
   };
   drive = requestAnimationFrame(step);
+};
+
+// each guest's name on the envelope
+const to = (new URLSearchParams(location.search).get("to") || "").trim().slice(0,40);
+if(to){ $("dear").textContent = `प्रिय ${to}, आपणास सप्रेम निमंत्रण`; $("dear").hidden = false; $("name").value = to; }
+$("guest").oninput = () => {
+  const g = $("guest").value.trim();
+  const link = location.origin + location.pathname + "?to=" + encodeURIComponent(g);
+  $("share").href = "https://wa.me/?text=" + encodeURIComponent(`प्रिय ${g}, आमच्या शुभ विवाहाचे निमंत्रण: ${link}`);
+  $("share").hidden = !g;
+};
+let turn = 0;
+$("garland").onclick = () => {
+  turn++;
+  $("mala").className = turn % 2 ? "groom" : "bride";
+  if(turn > 1){ $("vows").textContent = "शुभ विवाह! 💐"; shower(["#e8740c","#f4c21c","#c9535f"], 45); }
+  else $("vows").textContent = "आता पुन्हा एकदा टॅप करा";
+};
+const pen = $("gold").getContext("2d");
+const shine = pen.createLinearGradient(0,0,300,130);
+["#a87b1f","#f7dc7a","#b8860b"].forEach((c,i) => shine.addColorStop(i/2, c));
+pen.fillStyle = shine; pen.fillRect(0,0,300,130);
+pen.globalCompositeOperation = "destination-out";
+let rubbed = 0;
+$("gold").onpointermove = e => {
+  const box = $("gold").getBoundingClientRect();
+  pen.beginPath();
+  pen.arc((e.clientX-box.left)*300/box.width, (e.clientY-box.top)*130/box.height, 20, 0, 7);
+  pen.fill();
+  if(++rubbed === 45){ $("gold").style.opacity = 0; $("gold").style.pointerEvents = "none"; shower(["#f4c21c","#fff3b0"], 25); }
+};
+
+// wedding selfie: the photo stays on the guest's phone
+let photo;
+$("selfie").onchange = () => {
+  const file = $("selfie").files[0];
+  if(!file) return;
+  const img = new Image();
+  img.onload = async () => {
+    await document.fonts.load('60px "Yatra One"', "ऐश्वर्या").catch(() => {});
+    const c = document.createElement("canvas"); c.width = 720; c.height = 960;
+    const x = c.getContext("2d");
+    x.fillStyle = "#7d0f1f"; x.fillRect(0,0,720,960);
+    x.save(); x.beginPath(); x.roundRect(60,110,600,660,[300,300,30,30]); x.clip();
+    const k = Math.max(600/img.width, 660/img.height);
+    x.drawImage(img, 360-img.width*k/2, 440-img.height*k/2, img.width*k, img.height*k);
+    x.restore();
+    x.lineWidth = 14; x.strokeStyle = "#e8b04a"; x.beginPath(); x.roundRect(60,110,600,660,[300,300,30,30]); x.stroke();
+    x.textAlign = "center"; x.fillStyle = "#fbf5e9";
+    x.font = '44px "Yatra One"'; x.fillText("मी येणार! तुम्ही पण या!", 360, 70);
+    x.font = '60px "Yatra One"'; x.fillText("ऐश्वर्या व सक्षम", 360, 860);
+    x.font = '34px "Yatra One"'; x.fillText("शुभ विवाह • २४/०१/२०२७", 360, 920);
+    x.font = "70px sans-serif";
+    ["🌸","🌼","🌸","🌼"].forEach((f,i) => x.fillText(f, i%2 ? 655 : 65, i<2 ? 200 : 780));
+    $("pic").src = c.toDataURL("image/jpeg", .9);
+    $("pic").hidden = $("hold").hidden = false;
+    URL.revokeObjectURL(img.src);
+    c.toBlob(b => {
+      photo = new File([b], "wedding-selfie.jpg", {type:"image/jpeg"});
+      $("send-pic").hidden = !(navigator.canShare && navigator.canShare({files:[photo]}));
+    }, "image/jpeg", .9);
+    shower(["#f4c21c","#efc3bd","#c9535f"], 40);
+  };
+  img.src = URL.createObjectURL(file);
+};
+$("send-pic").onclick = () => navigator.share({files:[photo]}).catch(() => {});
+
+// blessing lamp
+$("light").onclick = () => {
+  $("lamp").classList.add("lit");
+  $("light").hidden = true;
+  $("bless").textContent = "ऐश्वर्या व सक्षम यांच्या सुखी सहजीवनासाठी मंगल शुभेच्छा!";
+  shower(["#c9535f","#efc3bd","#f4a51c"], 30);
+};
+
+// ladoo game
+$("play").onclick = () => {
+  let score = 0, left = 20;
+  const show = () => $("score").textContent = `लाडू: ${num(score)}  |  वेळ: ${num(left)}`;
+  $("play").hidden = true; $("brag").hidden = true; show();
+  const rain = setInterval(() => {
+    const chilli = Math.random() < .25;
+    const d = document.createElement("span");
+    d.className = "drop" + (chilli ? "" : " laddoo");
+    d.textContent = chilli ? "🌶️" : "";
+    d.style.left = Math.random()*80 + "%";
+    d.style.animationDuration = (1.8 + Math.random()) + "s";
+    d.onpointerdown = () => { score = Math.max(0, score + (chilli ? -3 : 1)); d.remove(); show(); };
+    d.onanimationend = () => d.remove();
+    $("field").append(d);
+  }, 450);
+  const clock = setInterval(() => {
+    left--; show();
+    if(left > 0) return;
+    clearInterval(rain); clearInterval(clock);
+    $("field").querySelectorAll(".drop").forEach(d => d.remove());
+    const title = score >= 25 ? "लाडू सम्राट 👑" : score >= 12 ? "वऱ्हाडी चॅम्पियन 🏆" : "पंगतीत सराव करा 😄";
+    $("score").textContent = `${num(score)} लाडू! ${title}`;
+    $("brag").href = "https://wa.me/?text=" + encodeURIComponent(`मी ${num(score)} लाडू पकडले! तुम्ही किती पकडाल? ${location.origin + location.pathname}`);
+    $("brag").hidden = false;
+    $("play").textContent = "पुन्हा खेळा"; $("play").hidden = false;
+    shower(["#f4a51c","#f4c21c"], 30);
+  }, 1000);
+};
+
+// fun wedding duty wheel
+const duties = ["वरिष्ठ पाहुण्यांची काळजी 🤝","छायाचित्र स्मृती 📷","आनंद व उत्साह वाढविणे 🎶","नवदांपत्याला आशीर्वाद देणे 🙏","आप्तेष्टांच्या गाठीभेटी घडविणे 💐","बालगोपाळांचा आनंद जपणे 🎈","गोड आठवणी सांगणे 😊"];
+let turns = 0;
+$("spin").onclick = () => {
+  $("spin").disabled = true; $("duty").textContent = "…";
+  turns += 1440 + Math.floor(Math.random()*360);
+  $("wheel").style.transform = `rotate(${turns}deg)`;
+  setTimeout(() => {
+    $("duty").textContent = "आपली जबाबदारी: " + duties[Math.floor(Math.random()*duties.length)];
+    $("spin").disabled = false;
+    shower(["#f4c21c","#efc3bd","#fbf5e9"], 25);
+  }, 2500);
 };
 </script>
 </body>
