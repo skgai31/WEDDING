@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saksham &amp; Aishwarya</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#7d0f1f;--deep:#560916;--ivory:#fbf5e9;--blush:#efc3bd}
+*{box-sizing:border-box;margin:0}
+body{background:var(--deep);font:16px/1.5 Mukta,sans-serif;color:var(--deep);text-align:center}
+body.locked{overflow:hidden}
+main,#admin{max-width:360px;margin:auto;background:var(--ivory);min-height:100vh;overflow:hidden}
+[hidden]{display:none!important}
+h1{font:400 66px/1.15 "Great Vibes",cursive;color:var(--red);padding:8px}
+h1 span{display:block}
+h2{font:400 38px/1.2 "Great Vibes",cursive;margin-bottom:12px}
+section{position:relative;padding:44px 20px 32px;filter:drop-shadow(0 -5px 4px #3a000033)}
+.cut{position:relative;background:var(--c);margin-top:-18px}
+.cut::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:var(--c);
+ -webkit-mask:radial-gradient(20px at 50% 20px,#000 98%,#0000) 0 0/36px 18px repeat-x;mask:radial-gradient(20px at 50% 20px,#000 98%,#0000) 0 0/36px 18px repeat-x}
+.ivory{--c:var(--ivory)}.blush{--c:var(--blush)}.red{--c:var(--red);color:var(--ivory)}
+.layer{filter:drop-shadow(0 -4px 4px #3a000040)}
+.flowers{display:flex;justify-content:center;align-items:flex-end;margin:0 -10px}
+.flowers svg{width:96px;height:96px}.flowers svg:nth-child(odd){width:68px;height:68px}
+button,.btn,input,select{font:600 16px Mukta,sans-serif;border-radius:8px;min-height:46px;padding:10px 14px}
+button,.btn{display:inline-block;border:0;background:var(--red);color:var(--ivory);cursor:pointer;text-decoration:none;box-shadow:0 3px 0 #3a000055}
+.red button,.red .btn{background:var(--ivory);color:var(--red)}
+:focus-visible{outline:3px solid #d98b84;outline-offset:2px}
+.tap{width:100%;margin-top:12px}
+.tap small{display:block;font-weight:400}
+.choice{display:flex;gap:10px;justify-content:center;margin-top:10px}
+#cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px}
+.card{flex:0 0 85%;scroll-snap-align:center;background:var(--ivory);color:var(--deep);border:6px double var(--red);border-radius:120px 120px 12px 12px;padding:28px 12px 20px}
+.card h3{font:400 34px/1.2 "Great Vibes",cursive;color:var(--red)}
+label{display:block;text-align:left;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;border:2px solid var(--blush);background:#fff;color:#222}
+.send{width:100%;margin-top:14px}
+#msg{min-height:24px;margin:14px 0;font-weight:600}
+#cover{position:fixed;inset:0;z-index:5;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s .9s}
+#env{position:relative;width:min(300px,86vw);height:200px;padding:0;background:var(--blush);perspective:700px;box-shadow:0 14px 30px #0008}
+#env i{position:absolute;inset:0}
+.flap{background:#e5aaa3;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .8s;z-index:2}
+.pocket{background:var(--ivory);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.seal{position:absolute;left:calc(50% - 32px);top:88px;width:64px;height:64px;border-radius:50%;background:var(--red);border:4px double var(--blush);z-index:3;font:28px/54px "Great Vibes",cursive;color:var(--ivory);transition:opacity .3s}
+#cover p{color:var(--ivory);margin-top:24px}
+.open .flap{transform:rotateX(180deg)}.open .seal{opacity:0}
+#cover.open{opacity:0;pointer-events:none}
+.petal{position:fixed;top:-20px;width:14px;height:18px;border-radius:80% 0 80% 0;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(40px,105vh) rotate(540deg)}}
+#admin{padding:40px 20px}
+#total{font-size:64px;font-weight:600;color:var(--red)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.petal{display:none}}
+</style>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="f" viewBox="-50 -50 100 100">
+  <g fill="#5d7048"><path d="M0 0Q-48 8-48 44Q-10 42 0 0M0 0Q48 8 48 44Q10 42 0 0"/></g>
+  <g id="p" fill="currentColor" stroke="#fbf5e9" stroke-width="2">
+   <circle cy="-22" r="18"/><circle cx="21" cy="-7" r="18"/><circle cx="13" cy="18" r="18"/><circle cx="-13" cy="18" r="18"/><circle cx="-21" cy="-7" r="18"/></g>
+  <circle r="13" fill="#e8b04a"/><circle r="6" fill="#7d0f1f"/>
+ </symbol>
+</svg>
+
+<div id="cover">
+ <button id="env" aria-label="Open the invitation">
+  <i class="pocket"></i><i class="flap"></i><span class="seal">S A</span>
+ </button>
+ <p>Tap to open</p>
+</div>
+
+<main id="invite">
+ <section class="ivory">
+  <div class="flowers" style="color:#c9535f"><svg><use href="#f"/></svg><svg style="color:#7d0f1f"><use href="#f"/></svg><svg><use href="#f"/></svg></div>
+  <h1><span>Saksham</span><span>&amp;</span><span>Aishwarya</span></h1>
+  <p>Wedding invitation</p>
+ </section>
+
+ <div class="layer"><section class="cut blush">
+  <h2>Save the date</h2>
+  <button class="tap" id="date">24 January 2027, 10.30 am<small>Tap to add to calendar</small></button>
+  <div class="choice" id="cal" hidden>
+   <button id="ics">.ics file</button>
+   <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Saksham%20and%20Aishwarya%20Wedding&dates=20270124T050000Z/20270124T050000Z&location=SUMNOHAR%20HALL%20KHOKARLA%2C%20KHAT%20ROAD%2C%20BHANDARA">Google Calendar</a>
+  </div>
+ </section></div>
+
+ <div class="layer"><section class="cut red">
+  <h2>Venue</h2>
+  <a class="btn tap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=SUMNOHAR%20HALL%20KHOKARLA%2C%20KHAT%20ROAD%2C%20BHANDARA">Sumnohar Hall Khokarla, Khat Road, Bhandara<small>Tap for Google Maps</small></a>
+ </section></div>
+
+ <div class="layer"><section class="cut ivory">
+  <h2>Events</h2>
+  <div id="cards">
+   <article class="card"><h3>Mandap Poojan</h3><p>23 January 2027</p><p>Aamcha rahta ghari</p></article>
+   <article class="card"><h3>Wedding</h3><p>24 January 2027, 10.30 am</p><p>Sumnohar Hall Khokarla, Khat Road, Bhandara</p></article>
+  </div>
+  <p>Swipe to see both</p>
+ </section></div>
+
+ <div class="layer"><section class="cut blush">
+  <h2>RSVP</h2>
+  <form id="rsvp">
+   <label for="name">Your name</label>
+   <input id="name" required maxlength="60" autocomplete="name">
+   <label for="coming">Will you come?</label>
+   <select id="coming" required><option value="">Choose</option><option>Yes</option><option>No</option></select>
+   <label for="count">How many people?</label>
+   <input id="count" type="number" inputmode="numeric" min="1" max="20" required>
+   <button class="send" value="save">Send RSVP</button>
+   <button class="send" value="wa">Reply on WhatsApp</button>
+  </form>
+  <p id="msg" role="status"></p>
+  <a class="btn" id="wa" target="_blank" rel="noopener" hidden>Open WhatsApp</a>
+ </section></div>
+</main>
+
+<div id="admin" hidden>
+ <h2>Guest total</h2>
+ <form id="login">
+  <label for="pw">Password</label>
+  <input id="pw" type="password" required>
+  <button class="send">Show total</button>
+ </form>
+ <p id="total" role="status"></p>
+ <p id="detail"></p>
+</div>
+
+<script>
+// PASTE YOUR APPS SCRIPT WEB APP LINK BETWEEN THE QUOTES
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzGLcMiWPF7Vka_1jWlRb8PN92WS5KlaW7QxNscdp3qiypMuE5onyflSnHmj2vUxCLZnQ/exec";
+const PHONE = "918623806731";
+const $ = id => document.getElementById(id);
+
+async function call(data){
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 30000);
+  try{
+    const r = await fetch(SCRIPT_URL, {method:"POST", body:JSON.stringify(data), signal:stop.signal});
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+
+// Private page: add #private to the end of your website link
+function route(){
+  const priv = location.hash === "#private";
+  $("admin").hidden = !priv;
+  $("invite").hidden = priv;
+  $("cover").hidden = priv;
+  document.body.classList.toggle("locked", !priv && !$("cover").classList.contains("open"));
+}
+addEventListener("hashchange", route); route();
+
+$("env").onclick = () => {
+  $("cover").classList.add("open");
+  document.body.classList.remove("locked");
+  for(let i=0;i<36;i++){
+    const p = document.createElement("i");
+    p.className = "petal";
+    p.style.cssText = `left:${Math.random()*100}%;background:${["#c9535f","#efc3bd","#a3172c"][i%3]};animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*2}s`;
+    p.onanimationend = () => p.remove();
+    document.body.append(p);
+  }
+  setTimeout(() => $("cover").style.visibility = "hidden", 1600);
+};
+
+$("date").onclick = () => $("cal").hidden = !$("cal").hidden;
+$("ics").onclick = () => {
+  const text = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Wedding//Invite//EN","BEGIN:VEVENT",
+    "UID:saksham-aishwarya-20270124","DTSTAMP:20261226T000000Z","DTSTART:20270124T050000Z",
+    "SUMMARY:Saksham and Aishwarya Wedding",
+    "LOCATION:SUMNOHAR HALL KHOKARLA\\, KHAT ROAD\\, BHANDARA",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], {type:"text/calendar"}));
+  a.download = "wedding.ics";
+  document.body.append(a); a.click(); a.remove();
+};
+
+$("coming").onchange = () => {
+  const no = $("coming").value === "No";
+  $("count").disabled = no;
+  if(no) $("count").value = "";
+};
+$("rsvp").oninput = () => { $("wa").hidden = true; $("msg").textContent = ""; };
+
+$("rsvp").onsubmit = async e => {
+  e.preventDefault();
+  const viaWa = e.submitter && e.submitter.value === "wa";
+  const name = $("name").value.trim(), coming = $("coming").value;
+  const count = coming === "Yes" ? Number($("count").value) : 0;
+  if(!name){ $("msg").textContent = "Please type your name."; return; }
+  const buttons = $("rsvp").querySelectorAll("button");
+  buttons.forEach(b => b.disabled = true);
+  $("wa").hidden = true;
+  $("msg").textContent = "Saving, please wait…";
+  try{
+    const res = await call({action:"rsvp", name, coming, count});
+    if(res.ok !== true) throw new Error();
+    $("msg").textContent = "Your reply is saved.";
+    if(viaWa){
+      const text = `RSVP\nName: ${name}\nComing: ${coming}\nPeople: ${count}`;
+      $("wa").href = `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+      $("wa").hidden = false;
+    }
+  }catch(err){
+    $("msg").textContent = "We could not confirm your reply was saved. Check your internet and try again.";
+  }
+  buttons.forEach(b => b.disabled = false);
+};
+
+$("login").onsubmit = async e => {
+  e.preventDefault();
+  $("total").textContent = "…"; $("detail").textContent = "";
+  try{
+    const res = await call({action:"total", password:$("pw").value});
+    if(res.ok !== true){ $("total").textContent = ""; $("detail").textContent = "Wrong password."; return; }
+    $("total").textContent = res.guests;
+    $("detail").textContent = `guests. Replies: ${res.yes} yes, ${res.no} no.`;
+  }catch(err){
+    $("total").textContent = ""; $("detail").textContent = "Could not load. Try again.";
+  }
+};
+</script>
+</body>
+</html>
